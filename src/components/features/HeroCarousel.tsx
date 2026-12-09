@@ -76,7 +76,7 @@ export const HeroCarousel = ({ banners }: HeroCarouselProps) => {
     <section className="w-full py-4 sm:py-8 overflow-hidden bg-gray-50">
       <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-12">
         {/* Carousel Container */}
-        <div className="relative h-[300px] sm:h-[500px] lg:h-[550px] w-full max-w-full mx-auto mt-2 sm:mt-4 flex items-center justify-center perspective-1000">
+        <div className="relative h-[270px] sm:h-[420px] lg:h-[480px] w-full max-w-full mx-auto mt-2 sm:mt-4 flex items-center justify-center perspective-1000">
           {/* Navigation Buttons */}
           <button
             onClick={handlePrev}
@@ -145,20 +145,20 @@ export const HeroCarousel = ({ banners }: HeroCarouselProps) => {
                     <div className={`absolute inset-0 bg-gradient-to-r ${banner.color || ''} opacity-80 mix-blend-multiply`}></div>
                     <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent"></div>
 
-                    <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-10 md:p-14 text-white">
+                    <div className="absolute inset-0 flex flex-col justify-end p-5 sm:p-8 md:p-12 text-white">
                       <div className={`transition-all duration-700 ${isActive ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
                         {banner.subtitle && (
-                          <p className="text-xs sm:text-sm md:text-lg font-bold text-blue-200 mb-2 sm:mb-4 tracking-[0.2em]">
+                          <p className="text-xs sm:text-sm md:text-base font-bold text-blue-200 mb-1.5 sm:mb-3 tracking-[0.2em]">
                             {banner.subtitle}
                           </p>
                         )}
                         {banner.title && (
-                          <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold mb-4 sm:mb-6 leading-[1.1] max-w-2xl">
+                          <h1 className="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold mb-2 sm:mb-4 leading-[1.1] max-w-2xl">
                             {banner.title}
                           </h1>
                         )}
                         {banner.description && (
-                          <h1 className="text-gray-200 text-2xl sm:text-3xl lg:text-5xl max-w-lg mb-6 sm:mb-10 line-clamp-2 md:line-clamp-3 leading-tight font-bold">
+                          <h1 className="text-gray-200 text-lg sm:text-2xl lg:text-4xl max-w-lg mb-2 sm:mb-4 line-clamp-2 md:line-clamp-3 leading-tight font-bold">
                             {banner.description}
                           </h1>
                         )}
@@ -172,7 +172,7 @@ export const HeroCarousel = ({ banners }: HeroCarouselProps) => {
         </div>
 
         {/* Dots Indicators */}
-        <div className="flex justify-center gap-3 mt-10">
+        <div className="flex justify-center gap-3 mt-6 sm:mt-8">
           {banners.map((_, i) => (
             <button
               key={i}

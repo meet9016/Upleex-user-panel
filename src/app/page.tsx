@@ -153,8 +153,8 @@ export default function Home() {
        
         {isLoading ? <HeroCarouselSkeleton /> : <HeroCarousel banners={banners} />}
 
-        {/* Enhanced Categories Section */}
-        <section className="py-8 sm:py-12 md:py-14 bg-gradient-to-b from-white to-gray-50 relative overflow-hidden">
+        {/* Enhanced Categories Section - Commented out as requested */}
+        {/* <section className="py-8 sm:py-12 md:py-14 bg-gradient-to-b from-white to-gray-50 relative overflow-hidden">
           <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -219,7 +219,7 @@ export default function Home() {
               </Button>
             </motion.div>
           </div>
-        </section>
+        </section> */}
 
 
        

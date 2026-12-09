@@ -74,10 +74,10 @@ export const BlogCardSkeleton = () => (
 export const HeroCarouselSkeleton = () => (
   <section className="w-full py-4 sm:py-8 overflow-hidden bg-gray-50">
     <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-12">
-      <div className="relative h-[300px] sm:h-[500px] lg:h-[550px] w-full max-w-full mx-auto mt-2 sm:mt-4 flex items-center justify-center">
+      <div className="relative h-[270px] sm:h-[420px] lg:h-[480px] w-full max-w-full mx-auto mt-2 sm:mt-4 flex items-center justify-center">
         <Skeleton className="w-[88%] md:w-[82%] h-full rounded-2xl" />
       </div>
-      <div className="flex justify-center gap-3 mt-10">
+      <div className="flex justify-center gap-3 mt-6 sm:mt-8">
         {Array.from({ length: 3 }).map((_, i) => (
           <Skeleton
             key={i}
