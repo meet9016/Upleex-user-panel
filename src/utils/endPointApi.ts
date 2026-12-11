@@ -79,6 +79,12 @@ export interface EndPointApi {
     
     // Shipping
     calculateShipping: string;
+
+    // Support Chat
+    supportChatInit: string;
+    supportChatMessages: string;
+    supportChatSend: string;
+    supportChatMarkRead: string;
 }
 
 // Define and export the API endpoint object
@@ -162,6 +168,12 @@ const endPointApi: EndPointApi = {
     
     // Shipping
     calculateShipping: 'shipping/calculate',
+
+    // Support Chat
+    supportChatInit: 'support-chat/init',
+    supportChatMessages: 'support-chat/messages',
+    supportChatSend: 'support-chat/send',
+    supportChatMarkRead: 'support-chat/mark-read',
 };
 
 

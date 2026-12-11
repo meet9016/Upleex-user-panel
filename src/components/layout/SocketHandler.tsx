@@ -53,16 +53,30 @@ const SocketHandler = () => {
     window.dispatchEvent(new CustomEvent('new_notification', { detail: notification }));
   }, []);
 
+  const handleSupportChatReply = useCallback((payload: any) => {
+    window.dispatchEvent(new CustomEvent('support_chat_admin_reply', { detail: payload }));
+  }, []);
+
+  const handleSupportChatStatus = useCallback((payload: any) => {
+    window.dispatchEvent(new CustomEvent('support_chat_status_updated', { detail: payload }));
+  }, []);
+
   useEffect(() => {
     if (!socket || !isConnected || !userId) return;
     console.log('[SocketHandler] ✅ Attaching listener for user:', userId);
     socket.on('new_notification', handleNotification);
+    socket.on('support_chat_admin_reply', handleSupportChatReply);
+    socket.on('support_chat_status_updated', handleSupportChatStatus);
 
     // On reconnect, fetch missed notifications from DB
     window.dispatchEvent(new CustomEvent('socket_reconnected'));
 
-    return () => { socket.off('new_notification', handleNotification); };
-  }, [socket, isConnected, userId, handleNotification]);
+    return () => {
+      socket.off('new_notification', handleNotification);
+      socket.off('support_chat_admin_reply', handleSupportChatReply);
+      socket.off('support_chat_status_updated', handleSupportChatStatus);
+    };
+  }, [socket, isConnected, userId, handleNotification, handleSupportChatReply, handleSupportChatStatus]);
 
   return null;
 };
