@@ -496,7 +496,15 @@ export const SupportChatbot: React.FC = () => {
             )}
 
             {/* Messages list */}
-            <div className="flex-1 overflow-y-auto p-3.5 space-y-3 bg-slate-50/70">
+            <div className="relative flex-1 min-h-0 flex flex-col bg-[#F4F7FB]">
+              <div
+                className="pointer-events-none absolute inset-0 bg-repeat opacity-95"
+                style={{
+                  backgroundImage: "url('/images/chat-bg.jpg')",
+                  backgroundSize: '320px auto',
+                }}
+              />
+              <div className="relative z-10 flex-1 overflow-y-auto p-3.5 space-y-3">
               {loading ? (
                 <div className="h-full flex flex-col items-center justify-center text-slate-400 gap-2">
                   <Loader2 size={22} className="animate-spin text-indigo-500" />
@@ -602,6 +610,7 @@ export const SupportChatbot: React.FC = () => {
                   <div ref={messagesEndRef} />
                 </>
               )}
+              </div>
             </div>
 
             {/* Input area */}
