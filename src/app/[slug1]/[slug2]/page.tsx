@@ -253,8 +253,9 @@ export default function ProductDetailsPage() {
       return;
     }
 
+    const primaryAttrLabel = productDetails?.custom_attributes?.[0]?.attribute_name || 'Size';
     if (productDetails?.sizes?.length && !selectedSize) {
-      toast.error('Please select a size');
+      toast.error(`Please select ${primaryAttrLabel.toLowerCase()}`);
       return;
     }
 
@@ -754,33 +755,71 @@ export default function ProductDetailsPage() {
                   )}
                 </div>
 
-                {Array.isArray(productDetails?.sizes) && productDetails.sizes.length > 0 && (
-                  <div className="mb-5">
-                    <div className="flex items-center justify-between mb-2">
-                      <label className="text-sm font-semibold text-slate-900">Select Size</label>
-                      {productDetails.fashion_item_type && (
-                        <span className="text-xs text-slate-500">{productDetails.fashion_item_type}</span>
-                      )}
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                      {productDetails.sizes.map((size: string) => (
-                        <button
-                          key={size}
-                          type="button"
-                          onClick={() => setSelectedSize(size)}
-                          className={clsx(
-                            'min-w-12 px-3 py-2 rounded-lg border text-sm font-semibold transition-colors',
-                            selectedSize === size
-                              ? 'border-blue-600 bg-blue-600 text-white'
-                              : 'border-gray-200 bg-white text-slate-700 hover:border-blue-400'
+                {Array.isArray(productDetails?.sizes) && productDetails.sizes.length > 0 && (() => {
+                  const primaryAttr = Array.isArray(productDetails?.custom_attributes) && productDetails.custom_attributes.length > 0
+                    ? productDetails.custom_attributes[0]
+                    : null;
+                  const primaryLabel = primaryAttr?.attribute_name || 'Size';
+                  const subTypeLabel = primaryAttr?.item_type || (
+                    productDetails.fashion_item_type && productDetails.fashion_item_type !== primaryLabel
+                      ? productDetails.fashion_item_type
+                      : ''
+                  );
+                  const extraAttributes = Array.isArray(productDetails?.custom_attributes) && productDetails.custom_attributes.length > 1
+                    ? productDetails.custom_attributes.slice(1).filter((a: any) => Array.isArray(a?.values) && a.values.length > 0)
+                    : [];
+
+                  return (
+                    <div className="mb-5 space-y-4">
+                      <div>
+                        <div className="flex items-center justify-between mb-2">
+                          <label className="text-sm font-semibold text-slate-900">
+                            Select {primaryLabel}
+                          </label>
+                          {subTypeLabel && (
+                            <span className="text-xs text-slate-500">{subTypeLabel}</span>
                           )}
-                        >
-                          {size}
-                        </button>
+                        </div>
+                        <div className="flex flex-wrap gap-2">
+                          {productDetails.sizes.map((size: string) => (
+                            <button
+                              key={size}
+                              type="button"
+                              onClick={() => setSelectedSize(size)}
+                              className={clsx(
+                                'min-w-12 px-3 py-2 rounded-lg border text-sm font-semibold transition-colors',
+                                selectedSize === size
+                                  ? 'border-blue-600 bg-blue-600 text-white'
+                                  : 'border-gray-200 bg-white text-slate-700 hover:border-blue-400'
+                              )}
+                            >
+                              {size}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      {extraAttributes.map((attr: any, idx: number) => (
+                        <div key={`${attr.attribute_name}-${idx}`}>
+                          <label className="text-sm font-semibold text-slate-900 mb-2 block">
+                            {attr.attribute_name || 'Attributes'}
+                            {attr.item_type ? ` (${attr.item_type})` : ''}
+                          </label>
+                          <div className="flex flex-wrap gap-2">
+                            {attr.values.map((val: string) => (
+                              <span
+                                key={val}
+                                className="px-3 py-1.5 rounded-lg border border-gray-200 bg-slate-50 text-slate-700 text-xs font-semibold"
+                              >
+                                {val}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
                       ))}
                     </div>
-                  </div>
-                )}
+                  );
+                })()}
 
                 {/* Rental Type Tabs */}
                 {/* <div className="mb-7">
